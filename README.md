@@ -76,7 +76,7 @@ To contribute:
 
 ### Translation
 
-Translations are a great way to contribute. Hieroglyphic is translated on the GNOME translation platform [Damned Lies](https://l10n.gnome.org/).
+Translations are a great way to contribute. Eyedropper is translated on the GNOME translation platform [Damned Lies](https://l10n.gnome.org/module/eyedropper/).
 
 ## Building
 
