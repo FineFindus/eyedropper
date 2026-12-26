@@ -6,9 +6,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Eyedropper\n"
-"Report-Msgid-Bugs-To: https://github.com/FineFindus/eyedropper\n"
-"POT-Creation-Date: 2023-11-14 19:29+0000\n"
-"PO-Revision-Date: 2023-12-21 12:23+0000\n"
+"Report-Msgid-Bugs-To: https://github.com/FineFindus/eyedropper/issues\n"
+"POT-Creation-Date: 2026-11-30 18:26+0000\n"
+"PO-Revision-Date: 2026-12-26 23:52+0100\n"
 "Last-Translator: Milo Ivir <mail@milotype.de>\n"
 "Language-Team: Catalan <https://hosted.weblate.org/projects/eyedropper/"
 "eyedropper/ca/>\n"
@@ -17,694 +17,452 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.4-dev\n"
+"X-Generator: Poedit 3.6\n"
 
-#: data/com.github.finefindus.eyedropper.desktop.in.in:3
+#: data/com.github.finefindus.eyedropper.desktop.in.in:2
 #: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:7
-#: data/resources/ui/window.blp:74 src/main.rs:25
-#: src/widgets/about_window.rs:41
+#: data/resources/ui/window.blp:38 src/main.rs:29
+#: src/widgets/about_window.rs:29
 msgid "Eyedropper"
 msgstr "Eyedropper"
 
-#: data/com.github.finefindus.eyedropper.desktop.in.in:4
+#: data/com.github.finefindus.eyedropper.desktop.in.in:3
 msgid "Color Picker"
 msgstr "Selector de color"
 
-#: data/com.github.finefindus.eyedropper.desktop.in.in:5
+#: data/com.github.finefindus.eyedropper.desktop.in.in:4
 #: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:8
-#: src/widgets/about_window.rs:71
+#: src/widgets/about_window.rs:57
 msgid "Pick and format colors"
 msgstr "Escull i formata colors"
 
 #. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/com.github.finefindus.eyedropper.desktop.in.in:11
-msgid "Gnome;GTK;Color;Color Picker;Picker;Palette;"
+#: data/com.github.finefindus.eyedropper.desktop.in.in:10
+msgid "Gnome;GTK;Color;Colorpicker;Picker;Palette;"
 msgstr "Gnome;GTK;Color;Selector de color;Selector;Paleta;"
 
-#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:9
-msgid "FineFindus"
-msgstr "FineFindus"
-
-#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:13
-#: src/widgets/about_window.rs:74
-msgid ""
-"Pick any color from your screen and view it in different formats. Change the "
-"picked color or go back to a previously picked color from the history list. "
-"Generate a list of different shades from the picked color."
-msgstr ""
-"Escull qualsevol color de la teva pantalla i visualitza'l en diferents "
-"formats. Canvia el color o torna a un color escollit prèviament de "
-"l'historial. Genera una llista de diferents tons del color escollit."
+#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:14
+#: src/widgets/about_window.rs:61
+msgid "Enter or pick a color and view it in different formats."
+msgstr "Introduïu o trieu un color i visualitzeu-lo en diferents formats."
 
 #: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:17
-#: src/widgets/about_window.rs:79
+#: src/widgets/about_window.rs:67
 msgid "Features"
 msgstr "Característiques"
 
 #: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:19
-#: src/widgets/about_window.rs:83
+#: src/widgets/about_window.rs:71
 msgid "Pick a Color"
-msgstr "Escull un color"
+msgstr "Trieu un color"
 
 #: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:20
-#: src/widgets/about_window.rs:84
-msgid "Enter a color in Hex-Format"
-msgstr ""
+#: src/widgets/about_window.rs:72
+msgid "Edit the viewed color in a simple HSL editor"
+msgstr "Editeu el color vist en un simple editor HSL"
 
 #: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:21
-msgid "Enter colors in different formats"
-msgstr ""
+#: src/widgets/about_window.rs:73
+msgid "Enter a color in various formats"
+msgstr "Introduïu un color en diversos formats"
 
 #: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:22
-#: src/widgets/about_window.rs:86
-msgid "View colors in Hex, RGB, HSV, HSL, CMYK, XYZ and CIE-Lab format"
+#: src/widgets/about_window.rs:75
+msgid ""
+"Convert colors into other formats such as Hex, RGB, HSV, HSL, CMYK, XYZ, CIE-"
+"Lab…"
 msgstr ""
+"Convertiu colors a altres formats com Hex, RGB, HSV, HSL, CMYK, XYZ, CIE-Lab…"
 
-#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:23
-#: src/widgets/about_window.rs:87
-msgid "Customize which formats appear as well as their order"
-msgstr ""
-
-#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:24
-#: src/widgets/about_window.rs:88
-msgid "Generate a palette of different shades"
-msgstr ""
-
-#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:30
+#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:28
 msgid "Main window with a color in different formats"
-msgstr ""
+msgstr "Finestra principal amb un color en diferents formats"
 
-#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:34
+#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:32
 msgid "Main window with customized formats"
-msgstr ""
+msgstr "Finestra principal amb formats personalitzats"
 
-#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:38
-msgid "Dialog showing generated color palettes"
-msgstr ""
+#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:36
+msgid "Editor with an HSL editor"
+msgstr "Editor amb un editor HSL"
 
-#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:42
+#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:40
 msgid "Status page stating to pick a color to get started"
-msgstr ""
+msgstr "Pàgina d'estat que indica que s'ha de triar un color per començar"
 
-#: data/resources/ui/palette-window.blp:7
-msgctxt "Adobes palette format"
-msgid "Adobe Swatch Exchange"
-msgstr "Adobe Swatch Exchange"
+#: data/resources/ui/history-item.blp:5
+msgid "Remove"
+msgstr "Elimina"
 
-#: data/resources/ui/palette-window.blp:13
-msgctxt "LibreOffice/OpenOffice palette file"
-msgid "LibreOffice Palette"
-msgstr "LibreOffice paleta"
+#: data/resources/ui/placeholder-page.blp:7
+msgid "No Color"
+msgstr "Sense color"
 
-#: data/resources/ui/palette-window.blp:19
-msgctxt "Gimp/Inkscape palette format"
-msgid "Gimp Palette"
-msgstr "Gimp paleta"
+#: data/resources/ui/placeholder-page.blp:8
+msgid "Select or enter a color to get started"
+msgstr "Seleccioneu o introduïu un color per a començar"
 
-#: data/resources/ui/palette-window.blp:25
-msgctxt "Paint.net palette format, should most like not be translated"
-msgid "Paint.NET"
-msgstr "Paint.NET"
+#: data/resources/ui/placeholder-page.blp:22
+msgid "View"
+msgstr "Visualització"
 
-#: data/resources/ui/palette-window.blp:31
-msgctxt "Palette format file name"
-msgid "Hex"
-msgstr ""
-
-#: data/resources/ui/palette-window.blp:37
-msgctxt "Palette format file name"
-msgid "PAL"
-msgstr "PAL"
-
-#: data/resources/ui/palette-window.blp:46
-msgid "Palettes"
-msgstr "Paletes"
-
-#: data/resources/ui/palette-window.blp:54
-msgid "Save Palettes…"
-msgstr ""
-
-#: data/resources/ui/preferences/custom-format-row.blp:12
-msgctxt "Tooltip of the reset button for custom format"
-msgid "Reset Format"
-msgstr ""
-
-#: data/resources/ui/preferences/name-sources-dialog.blp:5
-#: data/resources/ui/preferences/preferences.blp:29
+#: data/resources/ui/preferences.blp:5 data/resources/ui/preferences.blp:74
 msgid "Name Sources"
-msgstr ""
+msgstr "Fonts de noms"
 
-#: data/resources/ui/preferences/name-sources-dialog.blp:17
+#: data/resources/ui/preferences.blp:17
 msgctxt ""
 "Name of the basic color keyword set from https://www.w3.org/TR/css-color-3/"
 "#html4"
 msgid "Basic"
-msgstr ""
+msgstr "Bàsic"
 
-#: data/resources/ui/preferences/name-sources-dialog.blp:18
+#: data/resources/ui/preferences.blp:18
 msgid "Basic web colors"
-msgstr ""
+msgstr "Colors web bàsics"
 
-#: data/resources/ui/preferences/name-sources-dialog.blp:22
+#: data/resources/ui/preferences.blp:22
 msgctxt ""
 "Name of the extended color keyword set from https://www.w3.org/TR/css-"
 "color-3/#svg-color"
 msgid "Extended"
-msgstr ""
+msgstr "Ampliat"
 
-#: data/resources/ui/preferences/name-sources-dialog.blp:23
+#: data/resources/ui/preferences.blp:23
 msgid "X11 and SVG color values"
-msgstr ""
+msgstr "Valors de color X11 i SVG"
 
-#: data/resources/ui/preferences/name-sources-dialog.blp:27
+#: data/resources/ui/preferences.blp:27
 msgctxt ""
-"Name of the color set from the GNOME color palette (https://developer.gnome."
-"org/hig/reference/palette.html)"
+"Name of the color set from the GNOME color palette (https://"
+"developer.gnome.org/hig/reference/palette.html)"
 msgid "GNOME Color Palette"
-msgstr ""
+msgstr "Paleta de colors del GNOME"
 
-#: data/resources/ui/preferences/name-sources-dialog.blp:28
+#: data/resources/ui/preferences.blp:28
 msgid "Colors for GNOME app icons and illustrations"
-msgstr ""
+msgstr "Colors per a les icones i il·lustracions de les aplicacions del GNOME"
 
-#: data/resources/ui/preferences/name-sources-dialog.blp:32
+#: data/resources/ui/preferences.blp:32
 msgctxt "Name of the color set from the xkcd color survey"
 msgid "xkcd Color Survey"
-msgstr ""
+msgstr "Enquesta de color xkcd"
 
-#: data/resources/ui/preferences/name-sources-dialog.blp:33
+#: data/resources/ui/preferences.blp:33
 msgid "954 RGB colors named by volunteers"
-msgstr ""
+msgstr "954 colors RGB amb noms proposats per voluntaris"
 
-#: data/resources/ui/preferences/preferences.blp:11
+#: data/resources/ui/preferences.blp:43
 msgid "General"
-msgstr ""
+msgstr "General"
 
-#: data/resources/ui/preferences/preferences.blp:14
+#: data/resources/ui/preferences.blp:46
 msgid "Formatting"
-msgstr ""
+msgstr "Formatació"
 
-#: data/resources/ui/preferences/preferences.blp:17
-msgid "Alpha-Value-Position"
-msgstr ""
+#: data/resources/ui/preferences.blp:49
+msgid "Alpha-Value Position"
+msgstr "Posició del valor alfa"
 
-#: data/resources/ui/preferences/preferences.blp:18
+#: data/resources/ui/preferences.blp:50
 msgid "Where the Alphavalue is positioned in the Hexstring"
-msgstr ""
+msgstr "On es posiciona el valor alfa a la cadena hexadecimal"
 
-#: data/resources/ui/preferences/preferences.blp:21
+#: data/resources/ui/preferences.blp:54
 msgctxt "Alphavalue is not shown"
 msgid "None"
-msgstr ""
+msgstr "Cap"
 
-#: data/resources/ui/preferences/preferences.blp:22
+#: data/resources/ui/preferences.blp:55
 msgctxt "Alphavalue is shown at the end"
 msgid "End"
-msgstr ""
+msgstr "Final"
 
-#: data/resources/ui/preferences/preferences.blp:23
+#: data/resources/ui/preferences.blp:56
 msgctxt "Alphavalue is shown at the start"
 msgid "Start"
-msgstr ""
+msgstr "Inici"
 
-#: data/resources/ui/preferences/preferences.blp:30
+#: data/resources/ui/preferences.blp:62
+msgid "RGB Notation"
+msgstr "Notació RGB"
+
+#: data/resources/ui/preferences.blp:63
+msgid "Whether RGB values should be displayed as integers or decimals"
+msgstr "Si els valors RGB s'han de mostrar com a enters o decimals"
+
+#: data/resources/ui/preferences.blp:67
+msgctxt "RGB is format as integers (e.g. 127)"
+msgid "Integer"
+msgstr "Enter"
+
+#: data/resources/ui/preferences.blp:68
+msgctxt "RGB is format as decimals (e.g. 0.1)"
+msgid "Decimal"
+msgstr "Decimal"
+
+#: data/resources/ui/preferences.blp:75
 msgid "Sources for displaying color names"
-msgstr ""
+msgstr "Fonts per a mostrar els noms dels colors"
 
-#: data/resources/ui/preferences/preferences.blp:41
-#: data/resources/ui/preferences/preferences.blp:49
+#: data/resources/ui/preferences.blp:86 data/resources/ui/preferences.blp:95
 msgid "Precision"
-msgstr ""
+msgstr "Precisió"
 
-#: data/resources/ui/preferences/preferences.blp:57
-msgid "CIE Color Space"
-msgstr ""
-
-#: data/resources/ui/preferences/preferences.blp:60
-msgid "CIE Illuminants"
-msgstr ""
-
-#: data/resources/ui/preferences/preferences.blp:61
-msgid "Lighting conditions for the CIE color space"
-msgstr ""
-
-#: data/resources/ui/preferences/preferences.blp:69
-msgid "A (Incandescent/tungsten)"
-msgstr ""
-
-#: data/resources/ui/preferences/preferences.blp:70
-msgid "B (Old direct sunlight at noon)"
-msgstr ""
-
-#: data/resources/ui/preferences/preferences.blp:71
-msgid "C (Old daylight)"
-msgstr ""
-
-#: data/resources/ui/preferences/preferences.blp:72
-msgid "D50 (ICC profile PCS)"
-msgstr ""
-
-#: data/resources/ui/preferences/preferences.blp:73
-msgid "D55 (Mid-morning daylight)"
-msgstr ""
-
-#: data/resources/ui/preferences/preferences.blp:74
-msgid "D65 (Daylight, sRGB, Adobe-RGB)"
-msgstr ""
-
-#: data/resources/ui/preferences/preferences.blp:75
-msgid "D75 (North sky daylight)"
-msgstr ""
-
-#: data/resources/ui/preferences/preferences.blp:76
-msgid "E (Equal energy)"
-msgstr ""
-
-#: data/resources/ui/preferences/preferences.blp:77
-msgid "F1 (Daylight Fluorescent)"
-msgstr ""
-
-#: data/resources/ui/preferences/preferences.blp:78
-msgid "F2 (Cool fluorescent)"
-msgstr ""
-
-#: data/resources/ui/preferences/preferences.blp:79
-msgid "F3 (White Fluorescent)"
-msgstr ""
-
-#: data/resources/ui/preferences/preferences.blp:80
-msgid "F4 (Warm White Fluorescent)"
-msgstr ""
-
-#: data/resources/ui/preferences/preferences.blp:81
-msgid "F5 (Daylight Fluorescent)"
-msgstr ""
-
-#: data/resources/ui/preferences/preferences.blp:82
-msgid "F6 (Lite White Fluorescent)"
-msgstr ""
-
-#: data/resources/ui/preferences/preferences.blp:83
-msgid "F7 (Daylight fluorescent, D65 simulator)"
-msgstr ""
-
-#: data/resources/ui/preferences/preferences.blp:84
-msgid "F8 (Sylvania F40, D50 simulator)"
-msgstr ""
-
-#: data/resources/ui/preferences/preferences.blp:85
-msgid "F9 (Cool White Fluorescent)"
-msgstr ""
-
-#: data/resources/ui/preferences/preferences.blp:86
-msgid "F10 (Ultralume 50, Philips TL85)"
-msgstr ""
-
-#: data/resources/ui/preferences/preferences.blp:87
-msgid "F11 (Ultralume 40, Philips TL84)"
-msgstr ""
-
-#: data/resources/ui/preferences/preferences.blp:88
-msgid "F12 (Ultralume 30, Philips TL83)"
-msgstr ""
-
-#: data/resources/ui/preferences/preferences.blp:100
-msgid "CIE Standard Observer"
-msgstr ""
-
-#: data/resources/ui/preferences/preferences.blp:101
-msgid "The CIE standard observer's field of view"
-msgstr ""
-
-#: data/resources/ui/preferences/preferences.blp:104
-msgid "2°"
-msgstr "2°"
-
-#: data/resources/ui/preferences/preferences.blp:105
-msgid "10°"
-msgstr "10°"
-
-#: data/resources/ui/preferences/preferences.blp:112
+#: data/resources/ui/preferences.blp:103
 msgid "Color Formats"
-msgstr ""
+msgstr "Formats de color"
 
-#: data/resources/ui/preferences/preferences.blp:113
-msgid "Customize the visible formats and in which order they are displayed."
-msgstr ""
+#: data/resources/ui/preferences.blp:104
+msgid "Customize the visible formats and in which order they are displayed"
+msgstr "Personalitza els formats visibles i en quin ordre es mostren"
 
-#: data/resources/ui/preferences/preferences.blp:118
-msgctxt " Tooltip of the button to reset the format order"
+#: data/resources/ui/preferences.blp:109
+msgctxt "Tooltip of the button to reset the format order"
 msgid "Reset Order"
-msgstr ""
-
-#: data/resources/ui/preferences/preferences.blp:138
-#: data/resources/ui/preferences/preferences.blp:141
-msgid "Formats"
-msgstr ""
-
-#: data/resources/ui/preferences/preferences.blp:142
-msgid ""
-"Edit how the color formats are displayed. The “{}” will be replaced in with "
-"the values of the formats. Custom formats cannot be used as input."
-msgstr ""
-
-#: data/resources/ui/preferences/preferences.blp:145
-msgid "RGB Format"
-msgstr "Format RGB"
-
-#: data/resources/ui/preferences/preferences.blp:151
-msgid "HSL Format"
-msgstr "Format HSL"
-
-#: data/resources/ui/preferences/preferences.blp:157
-msgid "HSV Format"
-msgstr "Format HSV"
-
-#: data/resources/ui/preferences/preferences.blp:163
-msgid "CMYK Format"
-msgstr "Format CMYK"
-
-#: data/resources/ui/preferences/preferences.blp:169
-msgid "XYZ Format"
-msgstr "Format XYZ"
-
-#: data/resources/ui/preferences/preferences.blp:175
-msgid "CIELAB Format"
-msgstr "Format CIELAB"
-
-#: data/resources/ui/preferences/preferences.blp:181
-msgid "HWB Format"
-msgstr "Format HWB"
-
-#: data/resources/ui/preferences/preferences.blp:187
-msgid "CIELCh/HCL Format"
-msgstr "Format CIELCh/HCL"
-
-#: data/resources/ui/preferences/preferences.blp:193
-msgid "LMS Format"
-msgstr "Format LMS"
-
-#: data/resources/ui/preferences/preferences.blp:199
-msgid "Hunter Lab Format"
-msgstr "Format Hunter Lab"
-
-#: data/resources/ui/preferences/preferences.blp:205
-msgid "Oklab Format"
-msgstr "Format Oklab"
-
-#: data/resources/ui/preferences/preferences.blp:211
-msgid "Oklch Format"
-msgstr "Format Oklch"
-
-#: data/resources/ui/shortcuts.blp:11
-msgctxt "shortcut window"
-msgid "General"
-msgstr ""
-
-#: data/resources/ui/shortcuts.blp:14
-msgctxt "shortcut window"
-msgid "Show Preferences"
-msgstr ""
-
-#: data/resources/ui/shortcuts.blp:19
-msgctxt "shortcut window"
-msgid "Show Shortcuts"
-msgstr ""
-
-#: data/resources/ui/shortcuts.blp:24
-msgctxt "shortcut window"
-msgid "Quit"
-msgstr ""
-
-#: data/resources/ui/shortcuts.blp:30
-msgctxt "shortcut window"
-msgid "Color"
-msgstr ""
-
-#: data/resources/ui/shortcuts.blp:33
-msgctxt "shortcut window"
-msgid "Pick a new Color"
-msgstr ""
-
-#: data/resources/ui/shortcuts.blp:38
-msgctxt "shortcut window"
-msgid "Randomize the Color"
-msgstr ""
+msgstr "Restableix l'ordre"
 
 #: data/resources/ui/window.blp:7
 msgid "_Clear History"
-msgstr ""
+msgstr "_Neteja l'historial"
 
 #: data/resources/ui/window.blp:12
 msgid "_Random Color"
-msgstr ""
+msgstr "_Color aleatori"
 
 #: data/resources/ui/window.blp:19
 msgid "_Preferences"
-msgstr ""
+msgstr "_Paràmetres"
 
 #: data/resources/ui/window.blp:24
-msgid "_Keyboard Shortcuts"
-msgstr ""
-
-#: data/resources/ui/window.blp:29
 msgid "_About Eyedropper"
-msgstr ""
+msgstr "_Quant a l'Eyedropper"
 
-#: data/resources/ui/window.blp:50
-msgid "No Color"
-msgstr ""
-
-#: data/resources/ui/window.blp:51
-msgid "Select a color from the screen to get started."
-msgstr ""
-
-#: data/resources/ui/window.blp:53
-msgid "_Pick a Color"
-msgstr "_Escull un color"
-
-#: data/resources/ui/window.blp:78
+#: data/resources/ui/window.blp:42
 msgctxt "Tooltip of the colorpicker button"
 msgid "Pick a Color"
 msgstr "Escull un color"
 
-#: data/resources/ui/window.blp:85
+#: data/resources/ui/window.blp:49
 msgid "Main Menu"
-msgstr ""
+msgstr "Menú principal"
 
-#: data/resources/ui/window.blp:108
+#: data/resources/ui/window.blp:94
+msgid "Color Picker not Available"
+msgstr "Selector de colors no disponible"
+
+#: data/resources/ui/window.blp:104
+msgid "The system is not properly configured to allow for color picking"
+msgstr ""
+"El sistema no està configurat correctament per permetre la selecció de color"
+
+#: data/resources/ui/window.blp:116
+msgid "_Continue Regardless"
+msgstr "_Continua igualment"
+
+#: data/resources/ui/window.blp:150
 msgctxt "Tooltip of the palette button"
-msgid "Open Palette Window"
-msgstr ""
+msgid "Edit Color"
+msgstr "Edita un color"
 
-#: data/resources/ui/window.blp:128
-msgid "Copy Name"
-msgstr ""
+#: data/resources/ui/window.blp:255 src/widgets/color_format_row.rs:163
+msgid "Apply"
+msgstr "Aplica"
 
-#: data/resources/ui/window.blp:133
-msgid "Copy Hex Code"
-msgstr ""
+#: src/application.rs:251
+msgid "Allow color selection while the application runs in the background"
+msgstr "Permet la selecció de color mentre l'aplicació s'executa en segon pla"
 
-#: data/resources/ui/window.blp:137
-msgid "Copy RGB"
-msgstr "Copia RGB"
+#: src/application.rs:301
+msgid "Pick a New Color"
+msgstr "Trieu un color nou"
 
-#: data/resources/ui/window.blp:141
-msgid "Copy HSL"
-msgstr "Copia HSL"
+#: src/colors/notation.rs:241
+msgid "Not named"
+msgstr "Sense nom"
 
-#: data/resources/ui/window.blp:145
-msgid "Copy HSV"
-msgstr "Copia HSV"
+#: src/colors/notation.rs:269
+msgid "Hex Code"
+msgstr "Codi hexadecimal"
 
-#: data/resources/ui/window.blp:149
-msgid "Copy CMYK"
-msgstr "Copia CMYK"
-
-#: data/resources/ui/window.blp:153
-msgid "Copy XYZ"
-msgstr "Copia XYZ"
-
-#: data/resources/ui/window.blp:158
-msgid "Copy CIELAB"
-msgstr "Copia CIELAB"
-
-#: data/resources/ui/window.blp:163
-msgid "Copy HWB"
-msgstr "Copia HWB"
-
-#: data/resources/ui/window.blp:168
-msgid "Copy CIELCh / HCL"
-msgstr "Copia CIELCh / HCL"
-
-#: data/resources/ui/window.blp:173
-msgid "Copy LMS"
-msgstr "Copia LMS"
-
-#: data/resources/ui/window.blp:178
-msgid "Copy Hunter Lab"
-msgstr "Copia Hunter Lab"
-
-#: data/resources/ui/window.blp:183
-msgid "Copy Oklab"
-msgstr "Copia Oklab"
-
-#: data/resources/ui/window.blp:188
-msgid "Copy Oklch"
-msgstr "Copia Oklch"
+#: src/colors/notation.rs:282
+msgid "Name"
+msgstr "Nom"
 
 #. Translators: This should not be translate, Please enter your credits here instead (format: "Name https://example.com" or "Name <email@example.com>", no quotes)
-#: src/widgets/about_window.rs:47
+#: src/widgets/about_window.rs:35
 msgid "translator-credits"
-msgstr ""
+msgstr "Victor Dargallo <victordargallo@disroot.org>"
 
-#: src/widgets/about_window.rs:85
-msgid "Parse RGBA/ARGB Hex-Colors"
-msgstr ""
-
-#: src/widgets/about_window.rs:105
-msgctxt ""
-"The changelog of the current version. Should be similar to the CHANGELOG.md "
-"file at the project root. Please ensure that the tags have a matching "
-"closing tag. Since xgettext does not recognize rust multiline strings, this "
-"should be on a single line using line breaks (\\n) for new lines."
-msgid ""
-"<p>A new release with exciting new features and many improvements.</p>\n"
-"<ul><li>Allow entering any format</li><li>Display color in overview search</"
-"li><li>Export palettes to LibreOffice</li><li>A visual differentiation "
-"between color and background</li><li>Improved color conversion</"
-"li><li>Visual refinements to match the state of the art of GNOME apps</"
-"li><li>Internal code improvements and bug fixes</li></ul>"
-msgstr ""
-
-#: src/widgets/color_format_row.rs:190
+#: src/widgets/color_format_row.rs:232
 msgid "Copied “{}”"
-msgstr ""
+msgstr "S'ha copiat «{}»"
 
-#: src/widgets/history_item.rs:118
-msgid "Remove"
-msgstr ""
-
-#: src/widgets/palette_dialog.rs:85
-msgctxt "Name for tints (lighter variants) of the color"
-msgid "Tints"
-msgstr ""
-
-#: src/widgets/palette_dialog.rs:87
-msgctxt "Name for shades (darker variants) of the color"
-msgid "Shades"
-msgstr ""
-
-#: src/widgets/palette_dialog.rs:91
-msgctxt "Name for the opposite/complementary color (e.g. blue ⇔ yellow)"
-msgid "Complementary"
-msgstr ""
-
-#: src/widgets/palette_dialog.rs:96
-msgctxt ""
-"The name of the color palette. Consist of the two opposite colors (e.g. blue "
-"⇔ orange / green)"
-msgid "Split-Complementary"
-msgstr ""
-
-#: src/widgets/palette_dialog.rs:101
-msgctxt ""
-"Name of the color palette, which would form a triangle above the color wheel"
-msgid "Triadic"
-msgstr ""
-
-#: src/widgets/palette_dialog.rs:104
-msgctxt "The name of the color palette."
-msgid "Tetradic"
-msgstr ""
-
-#: src/widgets/palette_dialog.rs:108
-msgctxt "Color palette consisting of six slight shifted colors"
-msgid "Analogous"
-msgstr ""
-
-#: src/widgets/preferences/preferences_window.rs:294
+#: src/widgets/preferences/preferences_window.rs:355
 msgid "Move Up"
-msgstr ""
+msgstr "Mou amunt"
 
-#: src/widgets/preferences/preferences_window.rs:296
+#: src/widgets/preferences/preferences_window.rs:357
 msgid "Move Down"
-msgstr ""
+msgstr "Mou avall"
 
-#: src/widgets/preferences/preferences_window.rs:392
-msgid "Hex-Code"
-msgstr ""
-
-#: src/widgets/preferences/preferences_window.rs:393
-msgid "RGB"
-msgstr "RGB"
-
-#: src/widgets/preferences/preferences_window.rs:394
-msgid "HSL"
-msgstr "HSL"
-
-#: src/widgets/preferences/preferences_window.rs:395
-msgid "HSV"
-msgstr "HSV"
-
-#: src/widgets/preferences/preferences_window.rs:396
-msgid "CMYK"
-msgstr "CMYK"
-
-#: src/widgets/preferences/preferences_window.rs:397
-msgid "XYZ"
-msgstr "XYZ"
-
-#: src/widgets/preferences/preferences_window.rs:398
-msgid "CIELAB"
-msgstr "CIELAB"
-
-#: src/widgets/preferences/preferences_window.rs:399
-msgid "HWB"
-msgstr "HWB"
-
-#: src/widgets/preferences/preferences_window.rs:400
-msgid "CIELCh / HCL"
-msgstr "CIELCh / HCL"
-
-#: src/widgets/preferences/preferences_window.rs:403
-msgid "Name"
-msgstr ""
-
-#: src/widgets/preferences/preferences_window.rs:406 src/window.rs:443
-#: src/window.rs:468 src/window.rs:669 src/window.rs:852
-msgctxt "Information that no name for the color could be found"
-msgid "Not named"
-msgstr ""
-
-#: src/widgets/preferences/preferences_window.rs:409
-msgid "LMS"
-msgstr "LMS"
-
-#: src/widgets/preferences/preferences_window.rs:411
-msgid "Hunter Lab"
-msgstr "Hunter Lab"
-
-#: src/widgets/preferences/preferences_window.rs:413
-msgid "Oklab"
-msgstr "Oklab"
-
-#: src/widgets/preferences/preferences_window.rs:414
-msgid "Oklch"
-msgstr "Oklch"
-
-#: src/window.rs:272
+#: src/window.rs:269
 msgid "Cleared history"
-msgstr ""
+msgstr "S'ha netejat l'historial"
 
-#: src/window.rs:273
+#: src/window.rs:270
 msgid "Undo"
-msgstr ""
+msgstr "Desfés"
 
-#: src/window.rs:561
-msgid "Failed to get palette color"
-msgstr ""
-
-#: src/window.rs:592
+#: src/window.rs:401
 msgid "Failed to pick a color"
-msgstr ""
+msgstr "No s'ha pogut triar un color"
+
+#~ msgid "FineFindus"
+#~ msgstr "FineFindus"
+
+#~ msgid ""
+#~ "Pick any color from your screen and view it in different formats. Change "
+#~ "the picked color or go back to a previously picked color from the history "
+#~ "list. Generate a list of different shades from the picked color."
+#~ msgstr ""
+#~ "Escull qualsevol color de la teva pantalla i visualitza'l en diferents "
+#~ "formats. Canvia el color o torna a un color escollit prèviament de "
+#~ "l'historial. Genera una llista de diferents tons del color escollit."
+
+#~ msgctxt "Adobes palette format"
+#~ msgid "Adobe Swatch Exchange"
+#~ msgstr "Adobe Swatch Exchange"
+
+#~ msgctxt "LibreOffice/OpenOffice palette file"
+#~ msgid "LibreOffice Palette"
+#~ msgstr "LibreOffice paleta"
+
+#~ msgctxt "Gimp/Inkscape palette format"
+#~ msgid "Gimp Palette"
+#~ msgstr "Gimp paleta"
+
+#~ msgctxt "Paint.net palette format, should most like not be translated"
+#~ msgid "Paint.NET"
+#~ msgstr "Paint.NET"
+
+#~ msgctxt "Palette format file name"
+#~ msgid "PAL"
+#~ msgstr "PAL"
+
+#~ msgid "Palettes"
+#~ msgstr "Paletes"
+
+#~ msgid "2°"
+#~ msgstr "2°"
+
+#~ msgid "10°"
+#~ msgstr "10°"
+
+#~ msgid "HSL Format"
+#~ msgstr "Format HSL"
+
+#~ msgid "HSV Format"
+#~ msgstr "Format HSV"
+
+#~ msgid "CMYK Format"
+#~ msgstr "Format CMYK"
+
+#~ msgid "XYZ Format"
+#~ msgstr "Format XYZ"
+
+#~ msgid "CIELAB Format"
+#~ msgstr "Format CIELAB"
+
+#~ msgid "HWB Format"
+#~ msgstr "Format HWB"
+
+#~ msgid "CIELCh/HCL Format"
+#~ msgstr "Format CIELCh/HCL"
+
+#~ msgid "LMS Format"
+#~ msgstr "Format LMS"
+
+#~ msgid "Hunter Lab Format"
+#~ msgstr "Format Hunter Lab"
+
+#~ msgid "Oklab Format"
+#~ msgstr "Format Oklab"
+
+#~ msgid "Oklch Format"
+#~ msgstr "Format Oklch"
+
+#~ msgid "_Pick a Color"
+#~ msgstr "_Escull un color"
+
+#~ msgid "Copy RGB"
+#~ msgstr "Copia RGB"
+
+#~ msgid "Copy HSL"
+#~ msgstr "Copia HSL"
+
+#~ msgid "Copy HSV"
+#~ msgstr "Copia HSV"
+
+#~ msgid "Copy CMYK"
+#~ msgstr "Copia CMYK"
+
+#~ msgid "Copy XYZ"
+#~ msgstr "Copia XYZ"
+
+#~ msgid "Copy CIELAB"
+#~ msgstr "Copia CIELAB"
+
+#~ msgid "Copy HWB"
+#~ msgstr "Copia HWB"
+
+#~ msgid "Copy CIELCh / HCL"
+#~ msgstr "Copia CIELCh / HCL"
+
+#~ msgid "Copy LMS"
+#~ msgstr "Copia LMS"
+
+#~ msgid "Copy Hunter Lab"
+#~ msgstr "Copia Hunter Lab"
+
+#~ msgid "Copy Oklab"
+#~ msgstr "Copia Oklab"
+
+#~ msgid "Copy Oklch"
+#~ msgstr "Copia Oklch"
+
+#~ msgid "RGB"
+#~ msgstr "RGB"
+
+#~ msgid "HSL"
+#~ msgstr "HSL"
+
+#~ msgid "HSV"
+#~ msgstr "HSV"
+
+#~ msgid "CMYK"
+#~ msgstr "CMYK"
+
+#~ msgid "XYZ"
+#~ msgstr "XYZ"
+
+#~ msgid "CIELAB"
+#~ msgstr "CIELAB"
+
+#~ msgid "HWB"
+#~ msgstr "HWB"
+
+#~ msgid "CIELCh / HCL"
+#~ msgstr "CIELCh / HCL"
+
+#~ msgid "LMS"
+#~ msgstr "LMS"
+
+#~ msgid "Hunter Lab"
+#~ msgstr "Hunter Lab"
+
+#~ msgid "Oklab"
+#~ msgstr "Oklab"
+
+#~ msgid "Oklch"
+#~ msgstr "Oklch"
