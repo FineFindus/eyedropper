@@ -1,0 +1,298 @@
+# Azerbaijani translation for eyedropper.
+# Copyright (C) 2026 eyedropper's COPYRIGHT HOLDER
+# This file is distributed under the same license as the eyedropper package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+# Ramal Rahimov <jhonaluman@gmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: eyedropper main\n"
+"Report-Msgid-Bugs-To: https://github.com/FineFindus/eyedropper/issues\n"
+"POT-Creation-Date: 2026-11-30 18:26+0000\n"
+"PO-Revision-Date: 2026-12-26 05:20+0300\n"
+"Last-Translator: Ramal Rahimov <jhonaluman@gmail.com>\n"
+"Language-Team: Azerbaijan Linux Community <https://azelinux.com>\n"
+"Language: az\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: data/com.github.finefindus.eyedropper.desktop.in.in:2 data/com.github.finefindus.eyedropper.metainfo.xml.in.in:7 data/resources/ui/window.blp:38 src/main.rs:29 src/widgets/about_window.rs:29
+msgid "Eyedropper"
+msgstr "Eyedropper"
+
+#: data/com.github.finefindus.eyedropper.desktop.in.in:3
+msgid "Color Picker"
+msgstr "Rəng seçici"
+
+#: data/com.github.finefindus.eyedropper.desktop.in.in:4 data/com.github.finefindus.eyedropper.metainfo.xml.in.in:8 src/widgets/about_window.rs:57
+msgid "Pick and format colors"
+msgstr "Rəngləri seçin və formatlayın"
+
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
+#: data/com.github.finefindus.eyedropper.desktop.in.in:10
+msgid "Gnome;GTK;Color;Colorpicker;Picker;Palette;"
+msgstr "Gnome;GTK;Rəng;Palitra;Color;Colorpicker;Picker;Palette;"
+
+#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:14 src/widgets/about_window.rs:61
+msgid "Enter or pick a color and view it in different formats."
+msgstr "Rəng daxil edin və ya seçin və ona müxtəlif formatlarda baxın."
+
+#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:17 src/widgets/about_window.rs:67
+msgid "Features"
+msgstr "Özəlliklər"
+
+#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:19 src/widgets/about_window.rs:71
+msgid "Pick a Color"
+msgstr "Rəng seçin"
+
+#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:20 src/widgets/about_window.rs:72
+msgid "Edit the viewed color in a simple HSL editor"
+msgstr "Baxılan rəngi sadə HSL redaktorunda redaktə edin"
+
+#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:21 src/widgets/about_window.rs:73
+msgid "Enter a color in various formats"
+msgstr "Müxtəlif formatlarda rəng daxil edin"
+
+#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:22 src/widgets/about_window.rs:75
+msgid "Convert colors into other formats such as Hex, RGB, HSV, HSL, CMYK, XYZ, CIE-Lab…"
+msgstr "Rəngləri Hex, RGB, HSV, HSL, CMYK, XYZ, CIE-Lab kimi digər formatlara çevirin…"
+
+#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:28
+msgid "Main window with a color in different formats"
+msgstr "Rəngi müxtəlif formatlarda göstərən əsas pəncərə"
+
+#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:32
+msgid "Main window with customized formats"
+msgstr "Fərdiləşdirilmiş formatlarla əsas pəncərə"
+
+#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:36
+msgid "Editor with an HSL editor"
+msgstr "HSL redaktoru"
+
+#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:40
+msgid "Status page stating to pick a color to get started"
+msgstr "Başlamaq üçün rəng seçməyi bildirən səhifə"
+
+#: data/resources/ui/history-item.blp:5
+msgid "Remove"
+msgstr "Sil"
+
+#: data/resources/ui/placeholder-page.blp:7
+msgid "No Color"
+msgstr "Rəng yoxdur"
+
+#: data/resources/ui/placeholder-page.blp:8
+msgid "Select or enter a color to get started"
+msgstr "Başlamaq üçün rəng seçin və ya daxil edin"
+
+#: data/resources/ui/placeholder-page.blp:22
+msgid "View"
+msgstr "Görünüş"
+
+#: data/resources/ui/preferences.blp:5 data/resources/ui/preferences.blp:74
+msgid "Name Sources"
+msgstr "Ad mənbələri"
+
+#: data/resources/ui/preferences.blp:17
+msgctxt "Name of the basic color keyword set from https://www.w3.org/TR/css-color-3/#html4"
+msgid "Basic"
+msgstr "Sadə"
+
+#: data/resources/ui/preferences.blp:18
+msgid "Basic web colors"
+msgstr "Sadə veb rəngləri"
+
+#: data/resources/ui/preferences.blp:22
+msgctxt "Name of the extended color keyword set from https://www.w3.org/TR/css-color-3/#svg-color"
+msgid "Extended"
+msgstr "Genişləndirilmiş"
+
+#: data/resources/ui/preferences.blp:23
+msgid "X11 and SVG color values"
+msgstr "X11 və SVG rəng dəyərləri"
+
+#: data/resources/ui/preferences.blp:27
+msgctxt "Name of the color set from the GNOME color palette (https://developer.gnome.org/hig/reference/palette.html)"
+msgid "GNOME Color Palette"
+msgstr "GNOME rəng palitrası"
+
+#: data/resources/ui/preferences.blp:28
+msgid "Colors for GNOME app icons and illustrations"
+msgstr "GNOME tətbiq nişanları və illüstrasiyaları üçün rənglər"
+
+#: data/resources/ui/preferences.blp:32
+msgctxt "Name of the color set from the xkcd color survey"
+msgid "xkcd Color Survey"
+msgstr "xkcd rəng sorğusu"
+
+#: data/resources/ui/preferences.blp:33
+msgid "954 RGB colors named by volunteers"
+msgstr "Könüllülərin adlandırdığı 954 RGB rəngi"
+
+#: data/resources/ui/preferences.blp:43
+msgid "General"
+msgstr "Ümumi"
+
+#: data/resources/ui/preferences.blp:46
+msgid "Formatting"
+msgstr "Formatlama"
+
+#: data/resources/ui/preferences.blp:49
+msgid "Alpha-Value Position"
+msgstr "Alfa dəyərinin mövqeyi"
+
+#: data/resources/ui/preferences.blp:50
+msgid "Where the Alphavalue is positioned in the Hexstring"
+msgstr "Alfa dəyərinin onaltılıq sətirdə yerləşdiyi yer"
+
+#: data/resources/ui/preferences.blp:54
+msgctxt "Alphavalue is not shown"
+msgid "None"
+msgstr "Heç biri"
+
+#: data/resources/ui/preferences.blp:55
+msgctxt "Alphavalue is shown at the end"
+msgid "End"
+msgstr "Sonda"
+
+#: data/resources/ui/preferences.blp:56
+msgctxt "Alphavalue is shown at the start"
+msgid "Start"
+msgstr "Əvvəldə"
+
+#: data/resources/ui/preferences.blp:62
+msgid "RGB Notation"
+msgstr "RGB yazılışı"
+
+#: data/resources/ui/preferences.blp:63
+msgid "Whether RGB values should be displayed as integers or decimals"
+msgstr "RGB dəyərlərinin tam və ya onluq ədəd kimi göstərilməsi"
+
+#: data/resources/ui/preferences.blp:67
+msgctxt "RGB is format as integers (e.g. 127)"
+msgid "Integer"
+msgstr "Tam ədəd"
+
+#: data/resources/ui/preferences.blp:68
+msgctxt "RGB is format as decimals (e.g. 0.1)"
+msgid "Decimal"
+msgstr "Onluq"
+
+#: data/resources/ui/preferences.blp:75
+msgid "Sources for displaying color names"
+msgstr "Rəng adlarını göstərmək üçün mənbələr"
+
+#: data/resources/ui/preferences.blp:86 data/resources/ui/preferences.blp:95
+msgid "Precision"
+msgstr "Dəqiqlik"
+
+#: data/resources/ui/preferences.blp:103
+msgid "Color Formats"
+msgstr "Rəng formatları"
+
+#: data/resources/ui/preferences.blp:104
+msgid "Customize the visible formats and in which order they are displayed"
+msgstr "Görünən formatları və onların göstərilmə sırasını fərdiləşdirin"
+
+#: data/resources/ui/preferences.blp:109
+msgctxt "Tooltip of the button to reset the format order"
+msgid "Reset Order"
+msgstr "Sıranı sıfırla"
+
+#: data/resources/ui/window.blp:7
+msgid "_Clear History"
+msgstr "Tarixçəni _təmizlə"
+
+#: data/resources/ui/window.blp:12
+msgid "_Random Color"
+msgstr "_Təsadüfi rəng"
+
+#: data/resources/ui/window.blp:19
+msgid "_Preferences"
+msgstr "_Seçimlər"
+
+#: data/resources/ui/window.blp:24
+msgid "_About Eyedropper"
+msgstr "Eyedropper _haqqında"
+
+#: data/resources/ui/window.blp:42
+msgctxt "Tooltip of the colorpicker button"
+msgid "Pick a Color"
+msgstr "Rəng seçin"
+
+#: data/resources/ui/window.blp:49
+msgid "Main Menu"
+msgstr "Əsas menyu"
+
+#: data/resources/ui/window.blp:94
+msgid "Color Picker not Available"
+msgstr "Rəng seçici əlçatan deyil"
+
+#: data/resources/ui/window.blp:104
+msgid "The system is not properly configured to allow for color picking"
+msgstr "Sistem rəng seçimi üçün düzgün tənzimlənməyib"
+
+#: data/resources/ui/window.blp:116
+msgid "_Continue Regardless"
+msgstr "Buna baxmayaraq _davam et"
+
+#: data/resources/ui/window.blp:150
+msgctxt "Tooltip of the palette button"
+msgid "Edit Color"
+msgstr "Rəngi redaktə et"
+
+#: data/resources/ui/window.blp:255 src/widgets/color_format_row.rs:163
+msgid "Apply"
+msgstr "Tətbiq et"
+
+#: src/application.rs:251
+msgid "Allow color selection while the application runs in the background"
+msgstr "Tətbiq arxa fonda işləyərkən rəng seçiminə icazə ver"
+
+#: src/application.rs:301
+msgid "Pick a New Color"
+msgstr "Yeni rəng seç"
+
+#: src/colors/notation.rs:241
+msgid "Not named"
+msgstr "Adı yoxdur"
+
+#: src/colors/notation.rs:269
+msgid "Hex Code"
+msgstr "Hex kodu"
+
+#: src/colors/notation.rs:282
+msgid "Name"
+msgstr "Ad"
+
+#. Translators: This should not be translate, Please enter your credits here instead (format: "Name https://example.com" or "Name <email@example.com>", no quotes)
+#: src/widgets/about_window.rs:35
+msgid "translator-credits"
+msgstr "Ramal Rahimov <jhonaluman@gmail.com>"
+
+#: src/widgets/color_format_row.rs:232
+#, rust-format
+msgid "Copied “{}”"
+msgstr "“{}” kopyalandı"
+
+#: src/widgets/preferences/preferences_window.rs:355
+msgid "Move Up"
+msgstr "Yuxarı köçür"
+
+#: src/widgets/preferences/preferences_window.rs:357
+msgid "Move Down"
+msgstr "Aşağı köçür"
+
+#: src/window.rs:269
+msgid "Cleared history"
+msgstr "Tarixçə təmizləndi"
+
+#: src/window.rs:270
+msgid "Undo"
+msgstr "Geri qaytar"
+
+#: src/window.rs:401
+msgid "Failed to pick a color"
+msgstr "Rəng seçmək mümkün olmadı"
