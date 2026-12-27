@@ -1,0 +1,316 @@
+# Persian translation for eyedropper.
+# Copyright (C) 2026 eyedropper's COPYRIGHT HOLDER
+# This file is distributed under the same license as the eyedropper package.
+# Danial Behzadi <dani.behzi@ubuntu.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: eyedropper main\n"
+"Report-Msgid-Bugs-To: https://github.com/FineFindus/eyedropper/issues\n"
+"POT-Creation-Date: 2026-11-30 18:26+0000\n"
+"PO-Revision-Date: 2026-12-27 17:28+0330\n"
+"Last-Translator: Danial Behzadi <dani.behzi@ubuntu.com>\n"
+"Language-Team: Persian <fa@li.org>\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.6\n"
+
+#: data/com.github.finefindus.eyedropper.desktop.in.in:2
+#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:7
+#: data/resources/ui/window.blp:38 src/main.rs:29
+#: src/widgets/about_window.rs:29
+msgid "Eyedropper"
+msgstr "قطره‌چکان"
+
+#: data/com.github.finefindus.eyedropper.desktop.in.in:3
+msgid "Color Picker"
+msgstr "رنگ‌بردار"
+
+#: data/com.github.finefindus.eyedropper.desktop.in.in:4
+#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:8
+#: src/widgets/about_window.rs:57
+msgid "Pick and format colors"
+msgstr "برداشتن و قالب‌بندی رنگ‌ها"
+
+#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
+#: data/com.github.finefindus.eyedropper.desktop.in.in:10
+msgid "Gnome;GTK;Color;Colorpicker;Picker;Palette;"
+msgstr "Gnome;GTK;Color;Colorpicker;Picker;Palette;Eyedropper;رنگ;پالت;"
+
+#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:14
+#: src/widgets/about_window.rs:61
+msgid "Enter or pick a color and view it in different formats."
+msgstr "ورود یا برداشتن رنگی و دیدنش در قالب‌های مختلف."
+
+#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:17
+#: src/widgets/about_window.rs:67
+msgid "Features"
+msgstr "امکانات"
+
+#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:19
+#: src/widgets/about_window.rs:71
+msgid "Pick a Color"
+msgstr "گزینش رنگ"
+
+#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:20
+#: src/widgets/about_window.rs:72
+msgid "Edit the viewed color in a simple HSL editor"
+msgstr "ویرایش رنگ دیده شده در ویرایشگر HSL ساده"
+
+#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:21
+#: src/widgets/about_window.rs:73
+msgid "Enter a color in various formats"
+msgstr "ویرایش رنگی در قالب‌های مختلف"
+
+#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:22
+#: src/widgets/about_window.rs:75
+msgid ""
+"Convert colors into other formats such as Hex, RGB, HSV, HSL, CMYK, XYZ, CIE-"
+"Lab…"
+msgstr ""
+"تبدیل رنگ‌ها به قالب‌های دیگری چون Hex، ‏RGB، ‏HSV، ‏HSL، ‏CMYK، ‏XYZ، ‏CIE-Lab و…"
+
+#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:28
+msgid "Main window with a color in different formats"
+msgstr "پنجرهٔ اصلی با رنگی در قالب‌های دیگر"
+
+#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:32
+msgid "Main window with customized formats"
+msgstr "پنجرهٔ اصلی با قالب‌های سفارشی"
+
+#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:36
+msgid "Editor with an HSL editor"
+msgstr "ویرایشگر رنگ HSL"
+
+#: data/com.github.finefindus.eyedropper.metainfo.xml.in.in:40
+msgid "Status page stating to pick a color to get started"
+msgstr "صفحهٔ وضعیت در حال گزیدن رنگی برای آغاز به کار"
+
+#: data/resources/ui/history-item.blp:5
+msgid "Remove"
+msgstr "برداشتن"
+
+#: data/resources/ui/placeholder-page.blp:7
+msgid "No Color"
+msgstr "بدون رنگ"
+
+#: data/resources/ui/placeholder-page.blp:8
+msgid "Select or enter a color to get started"
+msgstr "گزینش یا ورود رنگی برای آغاز"
+
+#: data/resources/ui/placeholder-page.blp:22
+msgid "View"
+msgstr "نما"
+
+#: data/resources/ui/preferences.blp:5 data/resources/ui/preferences.blp:74
+msgid "Name Sources"
+msgstr "منبع‌های نام"
+
+#: data/resources/ui/preferences.blp:17
+msgctxt ""
+"Name of the basic color keyword set from https://www.w3.org/TR/css-color-3/"
+"#html4"
+msgid "Basic"
+msgstr "پایه"
+
+#: data/resources/ui/preferences.blp:18
+msgid "Basic web colors"
+msgstr "رنگ‌های وب پایه"
+
+#: data/resources/ui/preferences.blp:22
+msgctxt ""
+"Name of the extended color keyword set from https://www.w3.org/TR/css-"
+"color-3/#svg-color"
+msgid "Extended"
+msgstr "گسترده"
+
+#: data/resources/ui/preferences.blp:23
+msgid "X11 and SVG color values"
+msgstr "مقدارهای رنگی SVG و X11"
+
+#: data/resources/ui/preferences.blp:27
+msgctxt ""
+"Name of the color set from the GNOME color palette (https://"
+"developer.gnome.org/hig/reference/palette.html)"
+msgid "GNOME Color Palette"
+msgstr "تخته‌رنگ گنوم"
+
+#: data/resources/ui/preferences.blp:28
+msgid "Colors for GNOME app icons and illustrations"
+msgstr "رنگ‌های نقشک‌های کاره و طرّاحی‌های گنوم"
+
+#: data/resources/ui/preferences.blp:32
+msgctxt "Name of the color set from the xkcd color survey"
+msgid "xkcd Color Survey"
+msgstr "نظرسنجی رنگ xkcd"
+
+#: data/resources/ui/preferences.blp:33
+msgid "954 RGB colors named by volunteers"
+msgstr "۹۵۴ رنگ نامگذاری شده به دست داوطلب‌ها"
+
+#: data/resources/ui/preferences.blp:43
+msgid "General"
+msgstr "عمومی"
+
+#: data/resources/ui/preferences.blp:46
+msgid "Formatting"
+msgstr "قالب‌بندی"
+
+#: data/resources/ui/preferences.blp:49
+msgid "Alpha-Value Position"
+msgstr "موقعیت مقدار-آلفا"
+
+#: data/resources/ui/preferences.blp:50
+msgid "Where the Alphavalue is positioned in the Hexstring"
+msgstr "جایی که مقدار آلفا در رشتهٔ شانزده‌شانزدهی قرار می‌گیرد"
+
+#: data/resources/ui/preferences.blp:54
+msgctxt "Alphavalue is not shown"
+msgid "None"
+msgstr "هیچ‌کدام"
+
+#: data/resources/ui/preferences.blp:55
+msgctxt "Alphavalue is shown at the end"
+msgid "End"
+msgstr "پایان"
+
+#: data/resources/ui/preferences.blp:56
+msgctxt "Alphavalue is shown at the start"
+msgid "Start"
+msgstr "آغاز"
+
+#: data/resources/ui/preferences.blp:62
+msgid "RGB Notation"
+msgstr "نماد RGB"
+
+#: data/resources/ui/preferences.blp:63
+msgid "Whether RGB values should be displayed as integers or decimals"
+msgstr "این که مقدارهای RGB باید به صورت عدد صحیح یا ده‌دهی نشان داده شوند"
+
+#: data/resources/ui/preferences.blp:67
+msgctxt "RGB is format as integers (e.g. 127)"
+msgid "Integer"
+msgstr "عدد صحیح"
+
+#: data/resources/ui/preferences.blp:68
+msgctxt "RGB is format as decimals (e.g. 0.1)"
+msgid "Decimal"
+msgstr "ده‌دهی"
+
+#: data/resources/ui/preferences.blp:75
+msgid "Sources for displaying color names"
+msgstr "منبع نمایش نام رنگ‌ها"
+
+#: data/resources/ui/preferences.blp:86 data/resources/ui/preferences.blp:95
+msgid "Precision"
+msgstr "دقّت"
+
+#: data/resources/ui/preferences.blp:103
+msgid "Color Formats"
+msgstr "قالب‌های رنگی"
+
+#: data/resources/ui/preferences.blp:104
+msgid "Customize the visible formats and in which order they are displayed"
+msgstr "سفارشی سازی قالب‌های نمایان و ترتیب نمایششان"
+
+#: data/resources/ui/preferences.blp:109
+msgctxt "Tooltip of the button to reset the format order"
+msgid "Reset Order"
+msgstr "بازنشانی ترتیب"
+
+#: data/resources/ui/window.blp:7
+msgid "_Clear History"
+msgstr "_پاک‌سازی تاریخچه"
+
+#: data/resources/ui/window.blp:12
+msgid "_Random Color"
+msgstr "رنگ _کاتوره‌ای"
+
+#: data/resources/ui/window.blp:19
+msgid "_Preferences"
+msgstr "_ترجیحات"
+
+#: data/resources/ui/window.blp:24
+msgid "_About Eyedropper"
+msgstr "_دربارهٔ قطره‌چکان"
+
+#: data/resources/ui/window.blp:42
+msgctxt "Tooltip of the colorpicker button"
+msgid "Pick a Color"
+msgstr "گزینش رنگ"
+
+#: data/resources/ui/window.blp:49
+msgid "Main Menu"
+msgstr "فهرست اصلی"
+
+#: data/resources/ui/window.blp:94
+msgid "Color Picker not Available"
+msgstr "رنگ‌بردار در دسترس نیست"
+
+#: data/resources/ui/window.blp:104
+msgid "The system is not properly configured to allow for color picking"
+msgstr "سامانه به درستی برای اجازه به گزیدن رنگ پیکربندی نشده"
+
+#: data/resources/ui/window.blp:116
+msgid "_Continue Regardless"
+msgstr "_ادامه به هر روی"
+
+#: data/resources/ui/window.blp:150
+msgctxt "Tooltip of the palette button"
+msgid "Edit Color"
+msgstr "ویرایش رنگ"
+
+#: data/resources/ui/window.blp:255 src/widgets/color_format_row.rs:163
+msgid "Apply"
+msgstr "اِعمال"
+
+#: src/application.rs:251
+msgid "Allow color selection while the application runs in the background"
+msgstr "اجازه به گزینش رنگ هنگام اجرای برنامه در پس‌زمینه"
+
+#: src/application.rs:301
+msgid "Pick a New Color"
+msgstr "گزینش رنگی جدید"
+
+#: src/colors/notation.rs:241
+msgid "Not named"
+msgstr "نامگذاری نشده"
+
+#: src/colors/notation.rs:269
+msgid "Hex Code"
+msgstr "کد شانزده‌شانزدهی"
+
+#: src/colors/notation.rs:282
+msgid "Name"
+msgstr "نام"
+
+#. Translators: This should not be translate, Please enter your credits here instead (format: "Name https://example.com" or "Name <email@example.com>", no quotes)
+#: src/widgets/about_window.rs:35
+msgid "translator-credits"
+msgstr "دانیال بهزادی <dani.behzi@ubuntu.com>"
+
+#: src/widgets/color_format_row.rs:232
+msgid "Copied “{}”"
+msgstr "‏«{}» رونوشت شد"
+
+#: src/widgets/preferences/preferences_window.rs:355
+msgid "Move Up"
+msgstr "جابه‌جایی به بالا"
+
+#: src/widgets/preferences/preferences_window.rs:357
+msgid "Move Down"
+msgstr "جابه‌جایی به پایین"
+
+#: src/window.rs:269
+msgid "Cleared history"
+msgstr "تاریخچه پاک شد"
+
+#: src/window.rs:270
+msgid "Undo"
+msgstr "برگردان"
+
+#: src/window.rs:401
+msgid "Failed to pick a color"
+msgstr "شکست در گزینش رنگ"
