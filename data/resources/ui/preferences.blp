@@ -122,5 +122,14 @@ template $PreferencesWindow: Adw.PreferencesDialog {
         ]
       }
     }
+
+    Adw.PreferencesGroup {
+      title: _("Background");
+
+      Adw.SwitchRow run_in_background {
+        title: _("Run in the Background");
+        subtitle: _("Allow color picking without an open window");
+      }
+    }
   }
 }

@@ -4,6 +4,7 @@ use ashpd::desktop::global_shortcuts::{BindShortcutsOptions, ListShortcutsOption
 
 use ashpd::zbus;
 use futures::StreamExt;
+use futures::channel::oneshot;
 use gettextrs::gettext;
 use glib::ExitCode;
 use tracing::{debug, info};
@@ -29,7 +30,12 @@ mod imp {
     use adw::subclass::prelude::AdwApplicationImpl;
 
     #[derive(Default)]
-    pub struct App {}
+    pub struct App {
+        pub(super) settings: std::cell::OnceCell<gio::Settings>,
+        pub(super) hold_guard: std::cell::RefCell<Option<gio::ApplicationHoldGuard>>,
+        pub(super) shortcuts_started: std::cell::Cell<bool>,
+        pub(super) shortcuts_shutdown: std::cell::RefCell<Option<oneshot::Sender<()>>>,
+    }
 
     #[glib::object_subclass]
     impl ObjectSubclass for App {
@@ -60,6 +66,24 @@ mod imp {
             gtk::Window::set_default_icon_name(APP_ID);
 
             let app = self.obj();
+            let settings = gio::Settings::new(APP_ID);
+            let _ = self.settings.set(settings.clone());
+
+            settings.connect_changed(
+                Some("run-in-background"),
+                glib::clone!(
+                    #[weak]
+                    app,
+                    move |settings, _key| {
+                        let run_in_background = settings.boolean("run-in-background");
+
+                        glib::MainContext::default().spawn_local(async move {
+                            app.setup_background(run_in_background).await;
+                        });
+                    }
+                ),
+            );
+
             let ctx = glib::MainContext::default();
             ctx.spawn_local(glib::clone!(
                 #[weak]
@@ -72,22 +96,18 @@ mod imp {
                         tracing::error!("Failed to register host application: {err}");
                     }
 
-                    if let Err(err) = app.request_background_access().await {
-                        tracing::error!("Failed to request background access: {err}");
-                    }
-                    // spawn indefinitely running task
-                    futures::future::join(
-                        async {
-                            if let Err(err) = app.setup_global_shortcuts().await {
-                                tracing::error!("Failed to request global shortcuts: {err}");
-                            }
-                        },
-                        async {
-                            if let Err(err) = app.setup_search_provider().await {
-                                tracing::error!("Failed to start search provider: {err}");
-                            }
-                        },
-                    )
+                    let run_in_background = app
+                        .imp()
+                        .settings
+                        .get()
+                        .unwrap()
+                        .boolean("run-in-background");
+
+                    futures::future::join(app.setup_background(run_in_background), async {
+                        if let Err(err) = app.setup_search_provider().await {
+                            tracing::error!("Failed to start search provider: {err}");
+                        }
+                    })
                     .await;
                 }
             ));
@@ -245,13 +265,13 @@ impl App {
     /// Requests the system to allow the application to run in the background.
     ///
     /// This is used for receiving global shortcuts, while the app is not opened.
-    async fn request_background_access(&self) -> ashpd::Result<()> {
+    async fn request_background_access(&self, auto_start: bool) -> ashpd::Result<()> {
         let response = ashpd::desktop::background::Background::request()
             .reason(&*gettext(
                 "Allow color selection while the application runs in the background",
             ))
             .command(["eyedropper", "--gapplication-service"])
-            .auto_start(true)
+            .auto_start(auto_start)
             .dbus_activatable(false)
             .send()
             .await?
@@ -261,6 +281,75 @@ impl App {
             response.run_in_background()
         );
         Ok(())
+    }
+
+    fn start_global_shortcuts(&self) {
+        let imp = self.imp();
+
+        if imp.shortcuts_started.get() {
+            return;
+        }
+
+        imp.shortcuts_started.set(true);
+
+        let (shutdown_tx, shutdown_rx) = oneshot::channel();
+        imp.shortcuts_shutdown.replace(Some(shutdown_tx));
+
+        let app = self.clone();
+
+        glib::MainContext::default().spawn_local(async move {
+            let restart = match app.setup_global_shortcuts(shutdown_rx).await {
+                Ok(restart) => restart,
+                Err(err) => {
+                    tracing::error!("Failed to request global shortcuts: {err}");
+                    false
+                }
+            };
+
+            let imp = app.imp();
+            imp.shortcuts_shutdown.borrow_mut().take();
+            imp.shortcuts_started.set(false);
+
+            // The setting may have been enabled again while the task was stopping.
+            if restart
+                && imp
+                    .settings
+                    .get()
+                    .is_some_and(|settings| settings.boolean("run-in-background"))
+            {
+                app.start_global_shortcuts();
+            }
+        });
+    }
+
+    fn stop_global_shortcuts(&self) {
+        if let Some(shutdown) = self.imp().shortcuts_shutdown.borrow_mut().take() {
+            let _ = shutdown.send(());
+        }
+    }
+
+    async fn setup_background(&self, run_in_background: bool) {
+        if self.flags().contains(gio::ApplicationFlags::IS_SERVICE) {
+            let imp = self.imp();
+
+            if run_in_background {
+                if imp.hold_guard.borrow().is_none() {
+                    imp.hold_guard.replace(Some(self.hold()));
+                }
+            } else {
+                imp.hold_guard.borrow_mut().take();
+            }
+        }
+
+        if run_in_background {
+            self.start_global_shortcuts();
+        } else {
+            self.stop_global_shortcuts();
+        }
+
+        if let Err(err) = self.request_background_access(run_in_background).await {
+            tracing::error!("Failed to request background access: {err}");
+        }
     }
 
     async fn setup_search_provider(&self) -> zbus::Result<SearchProvider<App>> {
@@ -278,7 +367,7 @@ impl App {
     ///
     /// A global shortcut can be used when the application is not focused.
     /// Uses the [Global Shortcuts portal](https://flatpak.github.io/xdg-desktop-portal/docs/doc-org.freedesktop.portal.GlobalShortcuts.html).
-    async fn setup_global_shortcuts(&self) -> ashpd::Result<()> {
+    async fn setup_global_shortcuts(&self, shutdown: oneshot::Receiver<()>) -> ashpd::Result<bool> {
         let identifier = if let Some(root) = self
             .active_window()
             .and_downcast::<AppWindow>()
@@ -317,28 +406,43 @@ impl App {
         }
 
         tracing::debug!("Listening for global shortcuts");
-        let mut stream = global_shortcuts.receive_activated().await?;
-        while let Some(shortcut) = stream.next().await {
-            if shortcut.shortcut_id() == SHORTCUT_PICK_COLOR {
-                let window = self
-                    .active_window()
-                    .and_downcast::<AppWindow>()
-                    .unwrap_or_else(|| AppWindow::new(self));
 
-                match window.try_pick_color().await {
-                    Ok(()) => {
-                        window.present();
-                    }
-                    Err(ashpd::Error::Response(ashpd::desktop::ResponseError::Cancelled)) => {
-                        tracing::debug!("Color picking cancelled");
-                    }
-                    Err(err) => {
-                        tracing::error!("{}", err);
+        let mut stream = global_shortcuts.receive_activated().await?;
+
+        let listening = async {
+            while let Some(shortcut) = stream.next().await {
+                if shortcut.shortcut_id() == SHORTCUT_PICK_COLOR {
+                    let window = self
+                        .active_window()
+                        .and_downcast::<AppWindow>()
+                        .unwrap_or_else(|| AppWindow::new(self));
+
+                    match window.try_pick_color().await {
+                        Ok(()) => {
+                            window.present();
+                        }
+                        Err(ashpd::Error::Response(ashpd::desktop::ResponseError::Cancelled)) => {
+                            tracing::debug!("Color picking cancelled");
+                        }
+                        Err(err) => {
+                            tracing::error!("{}", err);
+                        }
                     }
                 }
             }
-        }
-        session.close().await
+        };
+
+        futures::pin_mut!(listening);
+        futures::pin_mut!(shutdown);
+
+        let cancelled = matches!(
+            futures::future::select(listening, shutdown).await,
+            futures::future::Either::Right(_)
+        );
+
+        session.close().await?;
+
+        Ok(cancelled)
     }
 }
 
