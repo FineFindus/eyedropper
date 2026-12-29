@@ -38,6 +38,13 @@ impl Color {
         ))
     }
 
+    /// Create a new Color object from `RGB` values with an alpha value.
+    ///
+    /// All values are expected to be in the `[0-1]` range.
+    pub fn rgba_f32(red: f32, green: f32, blue: f32, alpha: f32) -> Self {
+        Self(palette::Srgba::new(red, green, blue, alpha))
+    }
+
     /// Generate a random color.
     ///
     /// Although the RGB values will be randomized, the alpha value will be maximized,

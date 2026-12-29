@@ -259,10 +259,8 @@ pub fn rgb(input: &str) -> IResult<&str, Color> {
         4,
         terminated(
             whitespace(alt((
-                map(alt((percentage, relative_percentage)), |percent| {
-                    (percent * 255f32) as u8
-                }),
-                nom::character::complete::u8,
+                alt((percentage, relative_percentage)),
+                map(nom::character::complete::u8, |v| v as f32 / 255.0),
             ))),
             opt(whitespace(separator)),
         ),
@@ -275,11 +273,11 @@ pub fn rgb(input: &str) -> IResult<&str, Color> {
         assert_eq!(color_values.len(), 4);
         color_values.rotate_left(1)
     }
-    let color = Color::rgba(
+    let color = Color::rgba_f32(
         color_values[0],
         color_values[1],
         color_values[2],
-        *color_values.get(3).unwrap_or(&255),
+        *color_values.get(3).unwrap_or(&1.0),
     );
 
     Ok((input, color))
@@ -312,11 +310,11 @@ mod parse_rgb {
             rgb("rgb(46, 20%, 64)")
         );
         assert_eq!(
-            Ok(("", Color::rgba(45, 51, 63, 255))),
+            Ok(("", Color::rgba_f32(0.18, 0.2, 0.25, 1.0))),
             rgb("rgba(18%, 20%, 25%, 100%)")
         );
         assert_eq!(
-            Ok(("", Color::rgba(127, 127, 127, 255))),
+            Ok(("", Color::rgba_f32(0.5, 0.5, 0.5, 1.0))),
             rgb("rgb(0.5, 0.5, 0.5)")
         );
     }
