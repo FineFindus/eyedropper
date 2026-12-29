@@ -272,8 +272,8 @@ pub fn rgb(input: &str) -> IResult<&str, Color> {
     let (input, _output) = opt(whitespace(tag(")"))).parse(input)?;
 
     if alpha == AlphaPosition::Start {
-        assert!(color_values.len() == 4);
-        color_values.swap(0, 3)
+        assert_eq!(color_values.len(), 4);
+        color_values.rotate_left(1)
     }
     let color = Color::rgba(
         color_values[0],
