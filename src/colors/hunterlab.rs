@@ -48,7 +48,7 @@ where
     fn from_color_unclamped(color: Xyz<Wp, f32>) -> Self {
         let wp = Wp::get_xyz();
 
-        let ka = (175.0 / 198.04) * (wp.x + wp.y);
+        let ka = (175.0 / 198.04) * (wp.y + wp.x);
         let kb = (70.0 / 218.11) * (wp.y + wp.z);
 
         let l = 100.0 * f32::sqrt(color.y / wp.y);
@@ -70,10 +70,12 @@ where
 {
     fn from_color_unclamped(color: HunterLab<Wp>) -> Self {
         let wp = Wp::get_xyz();
-        let ka = (175.0 / 198.04) * (wp.y + wp.x);
-        let kb = (70.0 / 218.11) * (wp.y + wp.z);
+        // white_point values are in [0, 1], not [0, 100]
+        let ka = (175.0 / 198.04) * (wp.y + wp.x) * 100.0;
+        let kb = (70.0 / 218.11) * (wp.y + wp.z) * 100.0;
 
-        let y = ((color.l / wp.y).powi(2)) * 100.0;
+        // L = 100 * sqrt(Y / Y_n)
+        let y = ((color.l / 100.0).powi(2)) * wp.y;
         let x = (color.a / ka * (y / wp.y).sqrt() + (y / wp.y)) * wp.x;
         let z = -(color.b / kb * (y / wp.y).sqrt() - (y / wp.y)) * wp.z;
 
