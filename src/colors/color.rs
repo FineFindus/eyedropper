@@ -96,7 +96,20 @@ impl Color {
         let y = long * 0.3710 + medium * 0.6291 + short * 0.0;
         let z = long * 0.0 + medium * 0.0 + short * 1.0;
 
-        Color::from_palette(palette::Xyza::new(x, y, z, alpha as f32 / 255.0))
+        // palette uses xyz in [0,1] range
+        Color::from_palette(palette::Xyza::new(
+            x / 100.0,
+            y / 100.0,
+            z / 100.0,
+            alpha as f32 / 255.0,
+        ))
+    }
+
+    pub fn is_approx_eq(&self, other: &Self, epsilon: f32) -> bool {
+        (self.0.red - other.0.red).abs() <= epsilon
+            && (self.0.green - other.0.green).abs() <= epsilon
+            && (self.0.blue - other.0.blue).abs() <= epsilon
+            && (self.0.alpha - other.0.alpha).abs() <= epsilon
     }
 }
 

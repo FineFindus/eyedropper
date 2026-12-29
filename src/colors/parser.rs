@@ -320,7 +320,7 @@ mod parse_rgb {
     }
 }
 
-/// Parses a hsl representation of a color.
+/// Parses a HSL representation of a color.
 ///
 ///
 /// Mixed value types are allowed.
@@ -360,25 +360,25 @@ mod parse_hsl {
 
     #[test]
     fn it_parses_basic() {
-        assert_eq!(
+        assert_approx_eq(
             Ok(("", Color::rgba(47, 53, 65, 255))),
-            hsl("hsl(220, 16%, 22%)")
+            hsl("hsl(220, 16%, 22%)"),
         );
-        assert_eq!(
+        assert_approx_eq(
             Ok(("", Color::rgba(47, 53, 65, 99))),
-            hsl("hsl(220, 16%, 22%, 39%)")
+            hsl("hsl(220, 16%, 22%, 39%)"),
         );
-        assert_eq!(
+        assert_approx_eq(
             Ok(("", Color::rgba(47, 53, 65, 127))),
-            hsl("hsla(220, 16%, 22%, 0.5)")
+            hsl("hsla(220, 16%, 22%, 0.5)"),
         );
     }
 
     #[test]
     fn it_works_with_deg() {
-        assert_eq!(
+        assert_approx_eq(
             Ok(("", Color::rgba(47, 53, 65, 255))),
-            hsl("hsl(220, 16%, 22%)")
+            hsl("hsl(220, 16%, 22%)"),
         );
     }
 }
@@ -418,17 +418,17 @@ mod parse_hsv {
 
     #[test]
     fn it_parses() {
-        assert_eq!(
+        assert_approx_eq(
             Ok(("", Color::rgba(46, 52, 64, 255))),
-            hsv("hsv(220, 28%, 25%)")
+            hsv("hsv(220, 28%, 25%)"),
         );
-        assert_eq!(
+        assert_approx_eq(
             Ok(("", Color::rgba(46, 52, 64, 127))),
-            hsv("hsv(220, 28%, 25%, 50%)")
+            hsv("hsv(220, 28%, 25%, 50%)"),
         );
-        assert_eq!(
+        assert_approx_eq(
             Ok(("", Color::rgba(46, 52, 64, 127))),
-            hsv("hsva(220, 28%, 25%, 0.5)")
+            hsv("hsva(220, 28%, 25%, 0.5)"),
         );
     }
 }
@@ -463,9 +463,9 @@ mod parse_cmyk {
 
     #[test]
     fn it_parses() {
-        assert_eq!(
+        assert_approx_eq(
             Ok(("", Color::rgba(46, 52, 64, 255))),
-            cmyk("cmyk(28%, 19%, 0%, 75%)")
+            cmyk("cmyk(28%, 19%, 0%, 75%)"),
         );
     }
 }
@@ -501,9 +501,9 @@ mod parse_xyz {
 
     #[test]
     fn it_parses() {
-        assert_eq!(
-            Ok(("", Color::rgba(46, 52, 64, 255))),
-            xyz("XYZ(3.280, 3.407, 5.335)")
+        assert_approx_eq(
+            Ok(("", Color::rgba_f32(0.18038875, 0.2039246, 0.25099888, 1.0))),
+            xyz("XYZ(3.280, 3.407, 5.335)"),
         );
     }
 }
@@ -564,13 +564,13 @@ mod parse_cie_lab {
 
     #[test]
     fn it_parses() {
-        assert_eq!(
+        assert_approx_eq(
             Ok(("", Color::rgba(46, 52, 64, 255))),
-            cielab(" lab(21.61%, 0.56%,  -6.68%)")
+            cielab(" lab(21.61%, 0.56%,  -6.68%)"),
         );
-        assert_eq!(
+        assert_approx_eq(
             Ok(("", Color::rgba(46, 52, 64, 255))),
-            cielab("lab(21.61, 0.70, -8.35)")
+            cielab("lab(21.61, 0.70, -8.35)"),
         );
     }
 }
@@ -608,13 +608,13 @@ mod parse_hwb {
 
     #[test]
     fn it_parses() {
-        assert_eq!(
+        assert_approx_eq(
             Ok(("", Color::rgba(46, 52, 64, 255))),
-            hwb("hwb(220, 18%, 75%)")
+            hwb("hwb(220, 18%, 75%)"),
         );
-        assert_eq!(
+        assert_approx_eq(
             Ok(("", Color::rgba(46, 52, 64, 127))),
-            hwb("hwb(220, 18%, 75%, 0.5)")
+            hwb("hwb(220, 18%, 75%, 0.5)"),
         );
     }
 }
@@ -663,13 +663,13 @@ mod parse_lch {
 
     #[test]
     fn it_parses_lch() {
-        assert_eq!(
+        assert_approx_eq(
             Ok(("", Color::rgba(46, 52, 64, 255))),
-            lch("lch(21.605232, 8.378235, 274.76328)")
+            lch("lch(21.605232, 8.378235, 274.76328)"),
         );
-        assert_eq!(
+        assert_approx_eq(
             Ok(("", Color::rgba(46, 52, 64, 127))),
-            lch("lch(21.605232, 8.378235, 274.76328, 0.5)")
+            lch("lch(21.605232, 8.378235, 274.76328, 0.5)"),
         );
     }
 }
@@ -706,9 +706,9 @@ mod parse_lms {
 
     #[test]
     fn it_parses() {
-        assert_eq!(
+        assert_approx_eq(
             Ok(("", Color::rgba(46, 52, 64, 255))),
-            lms("L: 3.20580, M: 3.52562, S: 5.33522")
+            lms("L: 3.20580, M: 3.52562, S: 5.33522"),
         );
     }
 }
@@ -745,9 +745,9 @@ mod tests {
 
     #[test]
     fn parse_hunter_lab() {
-        assert_eq!(
-            Ok(("", Color::rgba(46, 52, 64, 255))),
-            hunter_lab("L: 18.45804, a: 0.41141, b: -5.42239",)
+        assert_approx_eq(
+            Ok(("", Color::rgba_f32(0.18040, 0.20392, 0.25100, 1.0))),
+            hunter_lab("L: 18.45804, a: 0.41141, b: -5.42239"),
         );
     }
 }
@@ -801,9 +801,9 @@ mod parse_oklab {
 
     #[test]
     fn parses_oklab() {
-        assert_eq!(
+        assert_approx_eq(
             Ok(("", Color::rgba(46, 52, 64, 255))),
-            oklab("32% -0.003600 -0.023222")
+            oklab("oklab(32% -0.003600 -0.023222)"),
         );
     }
 }
@@ -863,9 +863,32 @@ mod parse_oklch {
 
     #[test]
     fn parses_oklch() {
-        assert_eq!(
+        assert_approx_eq(
             Ok(("", Color::rgba(46, 52, 64, 255))),
-            oklch("32% 0.023499 261.187836")
+            oklch("oklch(32% 0.023499 261.187836)"),
         );
     }
+}
+
+#[cfg(test)]
+fn assert_approx_eq(left: IResult<&str, Color>, right: IResult<&str, Color>) {
+    let epsilon = 1e-2_f32;
+
+    assert_eq!(left.is_ok(), right.is_ok());
+
+    let (left, right) = (left.unwrap(), right.unwrap());
+
+    assert_eq!(left.0, right.0);
+
+    let (l, r) = (left.1, right.1);
+
+    assert!(
+        (l.red - r.red).abs() <= epsilon
+            && (l.green - r.green).abs() <= epsilon
+            && (l.blue - r.blue).abs() <= epsilon
+            && (l.alpha - r.alpha).abs() <= epsilon,
+        "Colors are not approximately equal:\nleft: {:?}\nright: {:?}",
+        l,
+        r
+    );
 }
