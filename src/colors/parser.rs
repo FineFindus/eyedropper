@@ -488,7 +488,11 @@ pub fn xyz(input: &str) -> IResult<&str, Color> {
     )
     .parse(input)?;
 
-    let color = palette::Xyz::new(color_values[0], color_values[1], color_values[2]);
+    let color = palette::Xyz::new(
+        color_values[0] / 100.0,
+        color_values[1] / 100.0,
+        color_values[2] / 100.0,
+    );
 
     Ok((input, Color::from_palette(color)))
 }
