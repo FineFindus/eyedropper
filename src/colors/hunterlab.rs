@@ -86,9 +86,9 @@ where
 impl Clamp for HunterLab {
     fn clamp(self) -> Self {
         HunterLab {
-            l: self.l.clamp(0.0, 1.0),
-            a: self.a.clamp(0.0, 1.0),
-            b: self.b.clamp(0.0, 1.0),
+            l: self.l.clamp(0.0, 100.0),
+            a: self.a.clamp(-210.0, 210.0),
+            b: self.b.clamp(-210.0, 210.0),
             white_point: self.white_point,
         }
     }
