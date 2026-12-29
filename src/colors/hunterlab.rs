@@ -48,8 +48,9 @@ where
     fn from_color_unclamped(color: Xyz<Wp, f32>) -> Self {
         let wp = Wp::get_xyz();
 
-        let ka = (175.0 / 198.04) * (wp.x + wp.y);
-        let kb = (70.0 / 218.11) * (wp.y + wp.z);
+        // The coefficients are defined for a white point with Y = 100, palette uses Y = 1.
+        let ka = (175.0 / 198.04) * (wp.x + wp.y) * 100.0;
+        let kb = (70.0 / 218.11) * (wp.y + wp.z) * 100.0;
 
         let l = 100.0 * f32::sqrt(color.y / wp.y);
         let a = ka * (((color.x / wp.x) - (color.y / wp.y)) / f32::sqrt(color.y / wp.y));
@@ -70,10 +71,10 @@ where
 {
     fn from_color_unclamped(color: HunterLab<Wp>) -> Self {
         let wp = Wp::get_xyz();
-        let ka = (175.0 / 198.04) * (wp.y + wp.x);
-        let kb = (70.0 / 218.11) * (wp.y + wp.z);
+        let ka = (175.0 / 198.04) * (wp.y + wp.x) * 100.0;
+        let kb = (70.0 / 218.11) * (wp.y + wp.z) * 100.0;
 
-        let y = ((color.l / wp.y).powi(2)) * 100.0;
+        let y = (color.l / 100.0).powi(2) * wp.y;
         let x = (color.a / ka * (y / wp.y).sqrt() + (y / wp.y)) * wp.x;
         let z = -(color.b / kb * (y / wp.y).sqrt() - (y / wp.y)) * wp.z;
 
@@ -84,10 +85,26 @@ where
 impl Clamp for HunterLab {
     fn clamp(self) -> Self {
         HunterLab {
-            l: self.l.clamp(0.0, 1.0),
-            a: self.a.clamp(0.0, 1.0),
-            b: self.b.clamp(0.0, 1.0),
+            l: self.l.clamp(0.0, 100.0),
+            // a and b can be negative and have no fixed limits
+            a: self.a,
+            b: self.b,
             white_point: self.white_point,
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use palette::{IntoColor, Srgb};
+
+    use super::*;
+
+    #[test]
+    fn converts_from_srgb() {
+        let lab: HunterLab = Srgb::new(46u8, 52, 64).into_format::<f32>().into_color();
+        assert!((lab.l - 18.458).abs() < 0.01, "{lab:?}");
+        assert!((lab.a - 0.411).abs() < 0.01, "{lab:?}");
+        assert!((lab.b + 5.422).abs() < 0.01, "{lab:?}");
     }
 }

@@ -38,6 +38,12 @@ impl Color {
         ))
     }
 
+    /// Create a new opaque Color object.
+    #[cfg(test)]
+    pub fn rgb(red: u8, green: u8, blue: u8) -> Self {
+        Self::rgba(red, green, blue, 255)
+    }
+
     /// Generate a random color.
     ///
     /// Although the RGB values will be randomized, the alpha value will be maximized,

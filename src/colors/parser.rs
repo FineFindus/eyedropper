@@ -482,7 +482,12 @@ pub fn xyz(input: &str) -> IResult<&str, Color> {
     )
     .parse(input)?;
 
-    let color = palette::Xyz::new(color_values[0], color_values[1], color_values[2]);
+    // XYZ is written with a white point of Y = 100, palette uses Y = 1
+    let color = palette::Xyz::new(
+        color_values[0] / 100.0,
+        color_values[1] / 100.0,
+        color_values[2] / 100.0,
+    );
 
     Ok((input, Color::from_palette(color)))
 }
@@ -493,9 +498,10 @@ mod parse_xyz {
 
     #[test]
     fn it_parses() {
+        let (_, color) = xyz("XYZ(3.280, 3.407, 5.335)").unwrap();
         assert_eq!(
-            Ok(("", Color::rgb(46, 52, 64))),
-            xyz("XYZ(3.280, 3.407, 5.335)")
+            palette::Srgb::new(46u8, 52, 64),
+            color.color.into_format::<u8>()
         );
     }
 }
@@ -734,9 +740,10 @@ mod tests {
 
     #[test]
     fn parse_hunter_lab() {
+        let (_, color) = hunter_lab("L: 18.45804, a: 0.41141, b: -5.42239").unwrap();
         assert_eq!(
-            Ok(("", Color::rgb(46, 52, 64))),
-            hunter_lab("L: 18.45804, a: 0.41141, b: -5.42239",)
+            palette::Srgb::new(46u8, 52, 64),
+            color.color.into_format::<u8>()
         );
     }
 }
