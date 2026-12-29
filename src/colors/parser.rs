@@ -176,62 +176,62 @@ pub fn hex_color(input: &str, alpha_position: AlphaPosition) -> IResult<&str, Co
     Ok((input, color))
 }
 
-// #[cfg(test)]
-// mod parse_hex {
-//     use super::*;
+#[cfg(test)]
+mod parse_hex {
+    use super::*;
 
-//     #[test]
-//     fn it_parse_hex_without_alpha() {
-//         assert_eq!(
-//             Color::rgb(46, 52, 64),
-//             hex_color("2e3440", AlphaPosition::None).unwrap().1
-//         );
-//         assert_eq!(
-//             Color::rgb(46, 52, 64),
-//             hex_color("#2e3440", AlphaPosition::None).unwrap().1
-//         );
-//     }
+    #[test]
+    fn it_parse_hex_without_alpha() {
+        assert_eq!(
+            Color::rgba(46, 52, 64, 255),
+            hex_color("2e3440", AlphaPosition::None).unwrap().1
+        );
+        assert_eq!(
+            Color::rgba(46, 52, 64, 255),
+            hex_color("#2e3440", AlphaPosition::None).unwrap().1
+        );
+    }
 
-//     #[test]
-//     fn it_parse_hex_with_alpha_start() {
-//         assert_eq!(
-//             Color::rgba(46, 52, 64, 40),
-//             hex_color("282e3440", AlphaPosition::Start).unwrap().1
-//         );
-//         assert_eq!(
-//             Color::rgb(46, 52, 64),
-//             hex_color("#2e3440", AlphaPosition::None).unwrap().1
-//         );
-//     }
+    #[test]
+    fn it_parse_hex_with_alpha_start() {
+        assert_eq!(
+            Color::rgba(46, 52, 64, 40),
+            hex_color("282e3440", AlphaPosition::Start).unwrap().1
+        );
+        assert_eq!(
+            Color::rgba(46, 52, 64, 255),
+            hex_color("#2e3440", AlphaPosition::None).unwrap().1
+        );
+    }
 
-//     #[test]
-//     fn it_parse_hex_with_alpha_end() {
-//         assert_eq!(
-//             Color::rgba(46, 52, 64, 40),
-//             hex_color("2e344028", AlphaPosition::End).unwrap().1
-//         );
-//         assert_eq!(
-//             Color::rgba(46, 52, 64, 40),
-//             hex_color("#2e344028", AlphaPosition::End).unwrap().1
-//         );
-//     }
+    #[test]
+    fn it_parse_hex_with_alpha_end() {
+        assert_eq!(
+            Color::rgba(46, 52, 64, 40),
+            hex_color("2e344028", AlphaPosition::End).unwrap().1
+        );
+        assert_eq!(
+            Color::rgba(46, 52, 64, 40),
+            hex_color("#2e344028", AlphaPosition::End).unwrap().1
+        );
+    }
 
-//     #[test]
-//     fn success_with_whitespace() {
-//         assert_eq!(
-//             Color::rgba(46, 52, 64, 40),
-//             hex_color("     #2e344028", AlphaPosition::End).unwrap().1
-//         );
-//         assert_eq!(
-//             Color::rgba(46, 52, 64, 40),
-//             hex_color(" # 2e 34 40 28", AlphaPosition::End).unwrap().1
-//         );
-//         assert_eq!(
-//             Color::rgba(46, 52, 64, 40),
-//             hex_color("2e 34 40 28", AlphaPosition::End).unwrap().1
-//         );
-//     }
-// }
+    #[test]
+    fn success_with_whitespace() {
+        assert_eq!(
+            Color::rgba(46, 52, 64, 40),
+            hex_color("     #2e344028", AlphaPosition::End).unwrap().1
+        );
+        assert_eq!(
+            Color::rgba(46, 52, 64, 40),
+            hex_color(" # 2e 34 40 28", AlphaPosition::End).unwrap().1
+        );
+        assert_eq!(
+            Color::rgba(46, 52, 64, 40),
+            hex_color("2e 34 40 28", AlphaPosition::End).unwrap().1
+        );
+    }
+}
 
 /// Parses a rgb representation of a color.
 ///
@@ -378,7 +378,10 @@ mod parse_hsl {
 
     #[test]
     fn it_works_with_deg() {
-        assert_eq!(Ok(("", Color::rgb(47, 53, 65))), hsl("hsl(220, 16%, 22%)"));
+        assert_eq!(
+            Ok(("", Color::rgba(47, 53, 65, 255))),
+            hsl("hsl(220, 16%, 22%)")
+        );
     }
 }
 
@@ -417,7 +420,10 @@ mod parse_hsv {
 
     #[test]
     fn it_parses() {
-        assert_eq!(Ok(("", Color::rgb(46, 52, 64))), hsv("hsv(220, 28%, 25%)"));
+        assert_eq!(
+            Ok(("", Color::rgba(46, 52, 64, 255))),
+            hsv("hsv(220, 28%, 25%)")
+        );
         assert_eq!(
             Ok(("", Color::rgba(46, 52, 64, 127))),
             hsv("hsv(220, 28%, 25%, 50%)")
@@ -460,7 +466,7 @@ mod parse_cmyk {
     #[test]
     fn it_parses() {
         assert_eq!(
-            Ok(("", Color::rgb(46, 52, 64))),
+            Ok(("", Color::rgba(46, 52, 64, 255))),
             cmyk("cmyk(28%, 19%, 0%, 75%)")
         );
     }
@@ -494,7 +500,7 @@ mod parse_xyz {
     #[test]
     fn it_parses() {
         assert_eq!(
-            Ok(("", Color::rgb(46, 52, 64))),
+            Ok(("", Color::rgba(46, 52, 64, 255))),
             xyz("XYZ(3.280, 3.407, 5.335)")
         );
     }
@@ -557,11 +563,11 @@ mod parse_cie_lab {
     #[test]
     fn it_parses() {
         assert_eq!(
-            Ok(("", Color::rgb(46, 52, 64))),
+            Ok(("", Color::rgba(46, 52, 64, 255))),
             cielab(" lab(21.61%, 0.56%,  -6.68%)")
         );
         assert_eq!(
-            Ok(("", Color::rgb(46, 52, 64))),
+            Ok(("", Color::rgba(46, 52, 64, 255))),
             cielab("lab(21.61, 0.70, -8.35)")
         );
     }
@@ -600,7 +606,10 @@ mod parse_hwb {
 
     #[test]
     fn it_parses() {
-        assert_eq!(Ok(("", Color::rgb(46, 52, 64))), hwb("hwb(220, 18%, 75%)"));
+        assert_eq!(
+            Ok(("", Color::rgba(46, 52, 64, 255))),
+            hwb("hwb(220, 18%, 75%)")
+        );
         assert_eq!(
             Ok(("", Color::rgba(46, 52, 64, 127))),
             hwb("hwb(220, 18%, 75%, 0.5)")
@@ -653,7 +662,7 @@ mod parse_lch {
     #[test]
     fn it_parses_lch() {
         assert_eq!(
-            Ok(("", Color::rgb(46, 52, 64))),
+            Ok(("", Color::rgba(46, 52, 64, 255))),
             lch("lch(21.605232, 8.378235, 274.76328)")
         );
         assert_eq!(
@@ -696,7 +705,7 @@ mod parse_lms {
     #[test]
     fn it_parses() {
         assert_eq!(
-            Ok(("", Color::rgb(46, 52, 64))),
+            Ok(("", Color::rgba(46, 52, 64, 255))),
             lms("L: 3.20580, M: 3.52562, S: 5.33522")
         );
     }
@@ -735,7 +744,7 @@ mod tests {
     #[test]
     fn parse_hunter_lab() {
         assert_eq!(
-            Ok(("", Color::rgb(46, 52, 64))),
+            Ok(("", Color::rgba(46, 52, 64, 255))),
             hunter_lab("L: 18.45804, a: 0.41141, b: -5.42239",)
         );
     }
@@ -791,7 +800,7 @@ mod parse_oklab {
     #[test]
     fn parses_oklab() {
         assert_eq!(
-            Ok(("", Color::rgb(46, 52, 64))),
+            Ok(("", Color::rgba(46, 52, 64, 255))),
             oklab("32% -0.003600 -0.023222")
         );
     }
@@ -853,7 +862,7 @@ mod parse_oklch {
     #[test]
     fn parses_oklch() {
         assert_eq!(
-            Ok(("", Color::rgb(46, 52, 64))),
+            Ok(("", Color::rgba(46, 52, 64, 255))),
             oklch("32% 0.023499 261.187836")
         );
     }
